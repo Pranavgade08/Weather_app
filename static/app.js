@@ -42,6 +42,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             const response = await fetch(`/api/weather?city=${encodeURIComponent(city)}`);
+            const contentType = response.headers.get('content-type') || '';
+            if (!contentType.includes('application/json')) {
+                throw new Error(`Weather API unavailable (${response.status} ${response.statusText}). Make sure the backend server is running.`);
+            }
             const data = await response.json();
 
             if (!response.ok) {

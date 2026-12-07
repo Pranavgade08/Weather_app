@@ -153,6 +153,10 @@
 
                 try {
                     const res = await fetch('/api/weather?city=' + encodeURIComponent(city));
+                    const contentType = res.headers.get('content-type') || '';
+                    if (!contentType.includes('application/json')) {
+                        throw new Error(`Weather API unavailable (${res.status} ${res.statusText}). Make sure the backend server is running.`);
+                    }
                     const data = await res.json();
                     if (!res.ok) throw new Error(data.error || 'Failed to fetch weather.');
 
